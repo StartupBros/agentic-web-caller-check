@@ -1,46 +1,59 @@
 <!doctype html>
-<!--
-  Spike: a page on ANOTHER origin that reaches the panel's scorer the way a peer agent site's
-  runtime does: registerRemoteActions() reads the catalog through one hidden bridge frame,
-  then each execute opens a new hidden frame. ?target=<panel origin>&runs=N
--->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Bridge spike caller</title>
-    <script type="module">
-      import { ActionRegistry } from "./runtime/actions.js";
-      import { registerRemoteActions } from "./runtime/action-transport.js";
-      const params = new URLSearchParams(location.search);
-      const target = params.get("target");
-      const runs = Number(params.get("runs") || 2);
-      const out = { target, caller: location.origin, runs: [] };
-      try {
-        const manifest = await (await fetch(`${target}/agent-manifest.json`)).json();
-        const registry = new ActionRegistry();
-        const scope = { base: target, network: manifest.networks[0].name };
-        let t = performance.now();
-        await registerRemoteActions(registry, scope, manifest);
-        out.catalogMs = Math.round(performance.now() - t);
-        out.catalog = registry.catalog(scope).map(({ name, effect, availability }) => ({ name, effect, availability }));
-        out.discoveryIssues = registry.discoveryIssues;
-        const entry = [...registry.entries.values()].find((e) => e.name === "score_reactions");
-        const input = await (await fetch("./data/sample-input.json")).json();
-        for (let i = 0; i < runs; i++) {
-          t = performance.now();
-          try {
-            const value = await entry.execute(input, { requestId: `spike-${Date.now()}-${i}` });
-            out.runs.push({ ms: Math.round(performance.now() - t), value });
-          } catch (error) {
-            out.runs.push({ ms: Math.round(performance.now() - t), error: String(error.message || error) });
-          }
-        }
-      } catch (error) {
-        out.error = String(error.stack || error);
-      }
-      window.__spike = out;
-      document.body.textContent = "done";
-    </script>
-  </head>
-  <body>running</body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Saturday Cycles · Subject line desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="desk.mjs"></script>
+</head>
+<body>
+  <header><strong>Saturday Cycles</strong> / Newsletter desk</header>
+  <main>
+    <p class="issue">Fictional bike shop · Email experiment</p>
+    <h1>Which subject line earns a booking?</h1>
+    <p>Start with an AI rehearsal. Then test both versions with people.</p>
+    <section aria-label="Subject lines">
+      <p><b>01</b> Bike tune-up: Book a Saturday drop-off</p>
+      <p><b>02</b> Bike tune-up: Get your weekend ride ready</p>
+    </section>
+    <button id="replay" type="button">Re-score six saved reactions</button>
+    <p class="note" id="note">No key. Uses saved AI interviews, not a live agent. Your browser will contact the panel site and download its scoring model (45 MB).</p>
+    <p role="status" id="state"></p>
+    <article id="decision" hidden>
+      <h2 id="headline" tabindex="-1"></h2>
+      <p id="comparison"></p>
+      <p id="objection"></p>
+      <p id="experiment"></p>
+      <p class="note">Three simulated perspectives, not customers. These scores cannot predict bookings or conversion.</p>
+      <details id="responses"><summary>Read all six synthetic reactions</summary><div id="quotes"></div></details>
+      <section id="sensitivity" hidden aria-label="Interview sensitivity">
+        <h3>Same subjects, different interviews</h3>
+        <p class="note">An earlier version asked for longer answers. Two included interviewer text. Re-score those six original responses on the same panel site to see whether the order holds.</p>
+        <button id="compare" type="button">Score the earlier interviews</button>
+        <p id="contrast" role="status"></p>
+        <a href="./earlier.json" target="_blank" rel="noreferrer">Inspect the earlier input (JSON)</a>
+        <h3>Does one reader change the result?</h3>
+        <p class="note">Leave out one reader from the shorter interviews. The panel will score the same four remaining answers, two per subject. No new interviews.</p>
+        <div id="omit" role="group" aria-label="Re-score without one simulated reader">
+          <button type="button" data-reader="alex">Leave out Alex</button>
+          <button type="button" data-reader="priya">Leave out Priya</button>
+          <button type="button" data-reader="jordan">Leave out Jordan</button>
+        </div>
+        <p id="subset" role="status"></p>
+      </section>
+    </article>
+    <details>
+      <summary>Run the editor agent with a local model</summary>
+      <p>Requires a keyless, browser-accessible local model server with streaming and tool calls. The editor will read the panel directory, then ask before running the partner network. Only the fictional brief is used. No email is sent.</p>
+      <form id="live"><label>Local model ID <input required maxlength="120" id="model" autocomplete="off"></label>
+        <label>Local server port (127.0.0.1) <input type="number" min="1024" max="65535" value="11434" id="port" required></label>
+        <button>Ask the editor</button></form>
+    </details>
+    <p class="note">Panel site: <a id="panel" rel="noreferrer"></a></p>
+    <p class="note">Scoring follows <a href="https://arxiv.org/abs/2510.08338v3" rel="noreferrer">Maier et al.’s research on Semantic Similarity Rating</a>. <a href="./NOTICE.txt">Credits and licenses</a></p>
+  </main>
+  <dialog aria-labelledby="purpose"><form method="dialog"><h2 id="purpose"></h2><p id="request"></p><button value="decline" autofocus>Cancel</button> <button value="allow">Allow once</button></form></dialog>
+</body>
 </html>

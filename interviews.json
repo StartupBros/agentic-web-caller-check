@@ -1,0 +1,45 @@
+{
+  "stimulus_type": "email_subject",
+  "variants": [
+    {
+      "id": "v1",
+      "copy": "Bike tune-up: Book a Saturday drop-off"
+    },
+    {
+      "id": "v2",
+      "copy": "Bike tune-up: Get your weekend ride ready"
+    }
+  ],
+  "reactions": [
+    {
+      "variant_id": "v1",
+      "persona_id": "alex",
+      "reaction": "Honestly, \"Bike tune-up\" feels generic and I can't tell if it's my shop or spam, though the Saturday drop-off detail is genuinely useful."
+    },
+    {
+      "variant_id": "v1",
+      "persona_id": "priya",
+      "reaction": "I'd open this because a Saturday drop-off fits my week, though \"tune-up\" alone doesn't tell me the price or whether my specific bike qualifies."
+    },
+    {
+      "variant_id": "v1",
+      "persona_id": "jordan",
+      "reaction": "Honestly, \"Saturday drop-off\" grabs me because weekdays are impossible with two kids' schedules, though I'd want the subject to say how long the bike's actually in the shop."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "alex",
+      "reaction": "Honestly, \"weekend ride\" makes me picture a casual cruiser, not the dad-schedule logistics I'm juggling, so I'd probably skim past it."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "priya",
+      "reaction": "Honestly, \"weekend ride\" makes me picture a casual cyclist, so I'd probably skim past it since I'm not sure it's about my kind of riding."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "jordan",
+      "reaction": "Honestly, my bike's been hanging in the garage for two years, so \"weekend ride\" feels like a stretch, but a cheap tune-up might actually get me moving again."
+    }
+  ]
+}
