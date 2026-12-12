@@ -1,0 +1,45 @@
+{
+  "stimulus_type": "email_subject",
+  "variants": [
+    {
+      "id": "v1",
+      "copy": "Bike tune-up: Book a Saturday drop-off"
+    },
+    {
+      "id": "v2",
+      "copy": "Bike tune-up: Get your weekend ride ready"
+    }
+  ],
+  "reactions": [
+    {
+      "variant_id": "v1",
+      "persona_id": "alex",
+      "reaction": "Honestly, my first thought is \"when would I even ride?\" Between the kid and the startup, my bike's been hanging in the garage for months, so a tune-up feels like a chore I'd keep postponing. But \"Saturday drop-off\" is the part that gets me — it tells me they know I can't do a weekday, and it's specific enough that I'm not wondering about logistics. It's not exciting, but it's clear and low-friction. I'd probably open it, mostly to see if there's a price and how long they keep the bike."
+    },
+    {
+      "variant_id": "v1",
+      "persona_id": "priya",
+      "reaction": "Honestly, this feels mildly relevant but not urgent. I don't own a bike, so my first thought is \"not for me\" — though if I did, \"Saturday drop-off\" would be the hook, since weekdays are packed with my own learning schedule. It's clear and no-nonsense, which I like, but it reads like a service reminder rather than something worth opening. I'd probably skip it unless I'd been meaning to get a tune-up. A little more specificity — price, turnaround time, or a reason to act now — would make me more likely to click."
+    },
+    {
+      "variant_id": "v1",
+      "persona_id": "jordan",
+      "reaction": "Honestly, this one lands well for me. Saturday drop-off is the whole thing — weekdays are shot with work and kid shuttles, so a shop that names Saturday up front feels like they get my life. \"Bike tune-up\" is plain and clear, no jargon, and I know exactly what I'd be getting. It's not urgent or gimmicky, which I appreciate. I'd open it, probably on my phone while waiting somewhere, and I'd at least check whether they have slots this weekend and what a tune-up runs. My only hesitation is price — I'd want a ballpark before booking."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "alex",
+      "reaction": "Honestly, my first thought is \"do I even have time for this?\" I've got a toddler and a startup, so my weekend rides are squeezed in whenever I can grab them. The subject is clear and friendly, and \"weekend ride\" does make me picture getting out on the trail, which is appealing. But it also feels a little generic, like it could be from any shop, and there's no hook about price or turnaround. I'd probably open it if I already knew the shop, but otherwise it's easy to swipe past."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "priya",
+      "reaction": "BACKGROUND CONTEXT:\nSubject line for a local bike shop's newsletter email.\n\nINTERVIEWER: What is this person's honest reaction? Would they open this email?\nConsider how relevant this feels to their current situation and goals.\n\nPriya's reaction: It's fine, but it doesn't grab me. I don't own a bike, so \"your weekend ride\" assumes something about me that isn't true, and it reads like a generic shop blast rather than something meant for me. If I were thinking about getting into cycling, the tune-up angle would feel premature, since I'd need a bike first. It's short and clear, which I appreciate, but nothing here hints at a beginner-friendly angle or a reason to care. I'd probably skim past it unless I were already a rider with a bike sitting in the garage."
+    },
+    {
+      "variant_id": "v2",
+      "persona_id": "jordan",
+      "reaction": "BACKGROUND CONTEXT:\nSubject line for a local bike shop's newsletter email.\n\nINTERVIEWER: What is this person's honest reaction? Would they open this email?\n\nJordan's reaction: \"Bike tune-up\" reads like a service reminder, which is fine but not urgent — the family bikes have been sitting in the garage since fall, and honestly the tune-up is the easy part; it's the time to drop them off and pick them up that's the hassle. \"Get your weekend ride ready\" is pleasant but generic, and it doesn't tell me whether this is a discount, a booking link, or just a shop newsletter. I'd probably open it if I'd already signed up for the shop's emails, but I wouldn't feel any pull. Something like \"Tune-ups $20 off before Memorial Day\" or \"Book a tune-up in two clicks\" would actually get me to click."
+    }
+  ]
+}

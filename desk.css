@@ -1,0 +1,28 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #faf8ef; color: #15372f; font: 1.08rem/1.5 system-ui, sans-serif; }
+header { background: #15372f; color: #fff; padding: 1rem max(5vw, (100% - 48rem)/2); }
+main { width: min(90%,48rem); margin: 3rem auto; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.06; text-wrap: balance; margin: .4em 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.25rem); letter-spacing: -.04em; }
+h2 { font-size: 2rem; }
+.issue, b { font-weight: 700; color: #934421; }
+section, article, details { margin: 1.5em 0; }
+main > section p { background: white; padding: 1rem; display: flex; gap: 1em; margin: .4em 0; }
+#sensitivity { border-top: 1px solid #dfd8c3; padding-top: .35rem; }
+#sensitivity h3 { margin-bottom: .3em; }
+#sensitivity button { background: #fff; color: #15372f; }
+#contrast, #subset { white-space: pre-line; }
+#omit { display: flex; flex-wrap: wrap; gap: .5rem; }
+#omit button { font-size: 1rem; padding-inline: .75rem; }
+article { border-left: 4px solid #a34b26; padding: .5rem 1.5rem; background: #fff; }
+button, input { color: inherit; font: inherit; padding: .7rem 1rem; border: 1px solid #15372f; border-radius: .3rem; max-width: 100%; }
+button { background: #15372f; color: white; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+.note { font-size: .94rem; max-width: 67ch; }
+summary { padding: .65rem 0; font-weight: 650; cursor: pointer; }
+a { color: #154a7c; }
+label, input { display: block; margin-bottom: .75rem; }
+dialog { color: inherit; max-width: min(90%,38rem); border: 0; padding: 2rem; }
+dialog::backdrop { background: #0a211bb8; }
+:focus-visible { outline: 3px solid #c04a15; outline-offset: 3px; }
+p, summary, h2 { overflow-wrap: anywhere; }

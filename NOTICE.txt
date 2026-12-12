@@ -1,0 +1,31 @@
+Synthetic Panel and the Saturday Cycles newsletter example
+
+Research
+Benjamin F. Maier et al., “LLMs Reproduce Human Purchase Intent via Semantic
+Similarity Elicitation of Likert Ratings” (2025), https://arxiv.org/abs/2510.08338v3.
+The authors introduced Semantic Similarity Rating. Their results concern
+personal-care surveys, not these headlines, email subjects or booking rates.
+
+Prior work
+https://github.com/StartupBros-com/synthetic-panel
+The Python implementation, example personas, anchor statements and sample
+run predate the browser project. Both sites include the sample data. See
+synthetic-panel.LICENSE.txt for the original project's MIT notice.
+
+Built for the Open Agentic Web Challenge
+The browser port, page controls, interview network, shared scoring operation,
+newsletter editor and comparison of two saved interview sets. Saturday Cycles
+is fictional. AI reactions aren't customer responses.
+
+Third-party software
+Both sites include the unmodified browser runtime from
+https://github.com/cognizant-ai-labs/agentic-web/tree/0fcb1164e6bc8e0e24378d93226002e929231d9a/skills/agentify-website
+(Apache-2.0, runtime/LICENSE.txt). The panel also uses that project's
+assistant.css and bridge/action-bridge.html, and adapts its page templates
+and action wiring for copy testing.
+
+Only the panel distributes the scoring dependencies:
+- Xenova/all-MiniLM-L6-v2, ONNX export of sentence-transformers/all-MiniLM-L6-v2
+  (Apache-2.0, models/Xenova/all-MiniLM-L6-v2/NOTICE.txt and adjacent LICENSE)
+- Transformers.js (Apache-2.0, vendor/transformers/LICENSE)
+- ONNX Runtime Web (MIT, vendor/onnxruntime-web/LICENSE)
