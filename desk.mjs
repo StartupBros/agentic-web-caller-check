@@ -1,5 +1,6 @@
 import { runReview } from './review.mjs';
 import { compareRuns, matchedInput } from './sensitivity.mjs';
+import { checkReceipt, compareInterviews, followUp, mentions, remainingMentions } from './experiment.mjs';
 import { ActionRegistry } from './runtime/actions.js';
 import { registerRemoteActions } from './runtime/action-transport.js';
 
@@ -12,6 +13,7 @@ const port = Number(params.get('panelPort'));
 const panel = location.hostname === '127.0.0.1' && Number.isInteger(port) && port >= 1024 && port <= 65535
   ? `http://127.0.0.1:${port}/` : 'https://startupbros-com.github.io/synthetic-panel-agent/';
 $('panel').href = $('panel').textContent = panel;
+$('caller-origin').textContent = location.origin;
 const dialog = document.querySelector('dialog');
 const subjects = [...document.querySelectorAll('main > section p')].map(p => p.lastChild.textContent.trim());
 const omissions = [...$('omit').querySelectorAll('button')];
@@ -55,7 +57,8 @@ async function compareSaved(current, omit = null) {
     const { before, after, change } = compareRuns(current.result, result);
     if (omit) {
       const name = omit[0].toUpperCase() + omit.slice(1);
-      output.textContent = `All three: ${before}\nWithout ${name}: ${after}\n${change} This tests how much the mix of readers matters, not what customers will do.`;
+      const words = remainingMentions(current.input, omit);
+      output.textContent = `All three: ${before}\nWithout ${name}: ${after}\n${change} ${words}\nThis check does not change the original six answers or your separate test plan.`;
     } else {
       output.textContent = `Earlier: ${after}\nShorter: ${before}\n${change} Same scorer, different AI answers. Neither run measures actual bookings.`;
     }
@@ -66,9 +69,86 @@ async function compareSaved(current, omit = null) {
   }
 }
 
+function line(text, className = '') {
+  const p = document.createElement('p');
+  p.className = className;
+  p.textContent = text;
+  return p;
+}
+
+function resetFollowUp() {
+  $('plan').hidden = true;
+  $('brief').replaceChildren();
+  $('download').hidden = true;
+  $('download').removeAttribute('href');
+  $('scenario').onclick = null;
+  $('follow').append($('plan'));
+  $('objection').replaceChildren();
+}
+
+function showFollowUp(input) {
+  const options = mentions(input);
+  const choices = $('objection');
+  let selected = '';
+  function render(scenario) {
+    const plan = followUp(input, selected, scenario);
+    $('plan').hidden = !plan;
+    $('brief').replaceChildren();
+    $('download').hidden = true;
+    $('download').removeAttribute('href');
+    if (!plan) return;
+    const blocked = plan.status === 'blocked';
+    $('scenario').hidden = !blocked && scenario === 'shop';
+    $('scenario').textContent = blocked ? 'Try a confirmed pickup example' : 'Return to unconfirmed pickup';
+    $('scenario').onclick = () => render(blocked ? 'confirmed-pickup' : 'shop');
+    const { persona_id, variant_id } = plan.evidence;
+    $('brief').append(line(`${persona_id} on ${variant_id} · ${plan.question}`));
+    if (blocked) {
+      $('brief').append(line(`On hold. ${plan.missing}`));
+      return;
+    }
+    $('brief').append(line(plan.shop_note), line(`Same subject for A and B: ${plan.subject}`),
+      line(`A · ${plan.control}`, 'copy'), line(`B · ${plan.treatment}`, 'copy'),
+      line(plan.design, 'note'), line(plan.outcome));
+    $('download').href = `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(plan, null, 2))}`;
+    $('download').hidden = false;
+  }
+  const rows = new Set(options.map(o => o.row));
+  $('hint').textContent = rows.size
+    ? 'We looked for words about price or timing. Read the quote before choosing a test. Select again to clear it.'
+    : 'No price or timing match. Read the reactions before deciding what to ask.';
+  if (!rows.size) rows.add(input.reactions[0]);
+  for (const row of rows) {
+    const who = `${row.persona_id} on ${row.variant_id}`;
+    choices.append(line(`Synthetic reader · ${who}: “${row.reaction}”`));
+    for (const { id, label } of options.filter(o => o.row === row)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `Check ${label}`;
+      button.setAttribute('aria-label', `Check ${label} · ${who}`);
+      button.setAttribute('aria-pressed', 'false');
+      button.onclick = () => {
+        selected = selected === id ? '' : id;
+        for (const b of choices.querySelectorAll('[aria-pressed]')) b.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-pressed', String(Boolean(selected)));
+        button.after($('plan'));
+        render('shop');
+      };
+      choices.append(button);
+    }
+  }
+}
+
+// Only compare consecutive successful live runs in this tab. No persistence.
+let lastLive;
 async function run(live) {
   buttons.forEach(b => b.disabled = true);
   $('decision').hidden = true;
+  const previous = lastLive;
+  lastLive = null;
+  $('repeat').hidden = true;
+  $('repeat').textContent = '';
+  resetFollowUp();
   $('state').textContent = live ? 'Waiting for permission…' : 'Scoring saved interviews on the panel origin…';
   try {
     let receipt;
@@ -92,7 +172,11 @@ async function run(live) {
       receipt = review.receipt;
     } else receipt = await replay();
     const { input, result } = receipt;
-    if (!result.ok || result.verdict !== 'comparable') throw Error('Not comparable.');
+    checkReceipt(receipt, subjects);
+    if (live && previous) {
+      $('repeat').textContent = compareInterviews(previous, receipt, subjects);
+      $('repeat').hidden = false;
+    }
     $('state').textContent = live ? `Live run · six interviews · ${receipt.corrections} transcription corrections` : 'Saved AI interviews · scored now across two sites';
     // Show only receipt values. Model prose can contradict the scores or
     // optimize for opens rather than the shop's goal, completed bookings.
@@ -104,8 +188,8 @@ async function run(live) {
       line.textContent = `${row.variant_id}: ${row.score.toFixed(2)} / 5 · ${byId.get(row.variant_id)}`;
       return line;
     }));
-    const reaction = input.reactions.find(r => /turnaround|how long|price/i.test(r.reaction)) || input.reactions[0];
-    $('objection').textContent = `Synthetic reader · ${reaction.persona_id} on ${reaction.variant_id}: “${reaction.reaction}”`;
+    showFollowUp(input);
+    if (live) lastLive = receipt;
     $('experiment').textContent = 'Randomly split a real mailing list. Keep the email and send time the same. Compare completed bookings per delivered email, not just opens.';
     $('quotes').replaceChildren(...input.reactions.map(r => {
       const p = document.createElement('p');

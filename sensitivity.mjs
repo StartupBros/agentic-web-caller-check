@@ -20,16 +20,17 @@ export function matchedInput(input, subjects, omit = null) {
 }
 
 // Compare by subject ID, not array position. Declare ties at displayed precision.
+export function pair(run) {
+  if (!run.ok || run.verdict !== 'comparable' || run.ranking.length !== 2) throw Error('Not comparable.');
+  const [a, b] = ['v1', 'v2'].map(id => {
+    const score = run.ranking.find(r => r.variant_id === id)?.score;
+    if (!Number.isFinite(score) || score < 1 || score > 5) throw Error('Bad score.');
+    return score.toFixed(2);
+  });
+  return { label: `Saturday ${a} · Weekend ${b}`, order: Math.sign(Number(a) - Number(b)) };
+}
+
 export function compareRuns(baseline, alternative) {
-  function pair(run) {
-    if (!run.ok || run.verdict !== 'comparable' || run.ranking.length !== 2) throw Error('Not comparable.');
-    const [a, b] = ['v1', 'v2'].map(id => {
-      const score = run.ranking.find(r => r.variant_id === id)?.score;
-      if (!Number.isFinite(score) || score < 1 || score > 5) throw Error('Bad score.');
-      return score.toFixed(2);
-    });
-    return { label: `Saturday ${a} · Weekend ${b}`, order: Math.sign(Number(a) - Number(b)) };
-  }
   const before = pair(baseline), after = pair(alternative);
   const change = !after.order ? 'The scores tie at this precision.'
     : !before.order ? 'The original scores tied at this precision.'

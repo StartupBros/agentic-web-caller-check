@@ -11,7 +11,19 @@ main > section p { background: white; padding: 1rem; display: flex; gap: 1em; ma
 #sensitivity { border-top: 1px solid #dfd8c3; padding-top: .35rem; }
 #sensitivity h3 { margin-bottom: .3em; }
 #sensitivity button { background: #fff; color: #15372f; }
-#contrast, #subset { white-space: pre-line; }
+#contrast, #subset, #repeat { white-space: pre-line; }
+#follow { background: #faf8ef; padding: 1rem; }
+#follow h3, #plan .issue { margin: 0; }
+#objection > p { margin: 1rem 0 .5rem; }
+#objection button { background: #fff; color: #15372f; font-size: 1rem; padding-inline: .75rem; }
+#objection > button { margin: 0 .75rem .5rem 0; }
+#objection [aria-pressed="true"] { background: #15372f; color: white; }
+#plan { margin: .5rem 0 1.5rem; border-inline-start: 3px solid #934421; padding-inline-start: .75rem; }
+#brief p { margin: .5rem 0; }
+#brief .copy { background: #fff; padding: .65rem; }
+#download:not([hidden]) { display: block; padding-block: .65rem; }
+#follow button { overflow-wrap: anywhere; }
+@media (max-width: 30rem) { article { padding-inline: .75rem; } }
 #omit { display: flex; flex-wrap: wrap; gap: .5rem; }
 #omit button { font-size: 1rem; padding-inline: .75rem; }
 article { border-left: 4px solid #a34b26; padding: .5rem 1.5rem; background: #fff; }
