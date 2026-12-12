@@ -1,13 +1,13 @@
 // Also run unchanged as an in-memory guest on the original Pages caller, which
 // publishes the runtime but not this editor. No account or provider key needed.
 export async function runReview({ base, panel, model, router, subjects, approve, report }) {
-  const { Engine } = await import(new URL('runtime/engine.js', base));
-  const { AgentNetwork, validateNetwork } = await import(new URL('runtime/kernel.js', base));
-  const { LlmClient } = await import(new URL('runtime/llm.js', base));
   const peer = new URL(panel);
   if (peer.origin === location.origin || !panel.endsWith('/')) throw Error('Use a separate panel site.');
   if (!(await approve('Read available networks', peer.origin))) return { status: 'declined' };
   const start = performance.now();
+  const { Engine } = await import(new URL('runtime/engine.js', base));
+  const { AgentNetwork, validateNetwork } = await import(new URL('runtime/kernel.js', base));
+  const { LlmClient } = await import(new URL('runtime/llm.js', base));
   const response = await fetch(new URL('agent-manifest.json', peer), { credentials: 'omit', redirect: 'error' });
   if (!response.ok) throw Error(`Network directory returned ${response.status}.`);
   const manifest = await response.json();

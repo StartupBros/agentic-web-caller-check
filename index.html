@@ -24,9 +24,20 @@
     <article id="decision" hidden>
       <h2 id="headline" tabindex="-1"></h2>
       <p id="comparison"></p>
-      <p id="objection"></p>
+      <p id="repeat" hidden></p>
       <p id="experiment"></p>
       <p class="note">Three simulated perspectives, not customers. These scores cannot predict bookings or conversion.</p>
+      <section id="follow" aria-labelledby="follow-title">
+        <h3 id="follow-title">What would you check before sending?</h3>
+        <p class="note" id="hint">These answers mention price or timing. Only choose a quote if you think it raises a question. You can skip this step.</p>
+        <div id="objection" role="group" aria-labelledby="follow-title"></div>
+        <div id="plan" hidden>
+          <p class="issue">Fictional shop notes · Separate body test</p>
+          <div id="brief" role="status" aria-atomic="true"></div>
+          <button type="button" id="scenario" hidden></button>
+          <a id="download" download="saturday-cycles-rehearsal.json" hidden>Download this test plan (JSON)</a>
+        </div>
+      </section>
       <details id="responses"><summary>Read all six synthetic reactions</summary><div id="quotes"></div></details>
       <section id="sensitivity" hidden aria-label="Interview sensitivity">
         <h3>Same subjects, different interviews</h3>
@@ -46,7 +57,8 @@
     </article>
     <details>
       <summary>Run the editor agent with a local model</summary>
-      <p>Requires a keyless, browser-accessible local model server with streaming and tool calls. The editor will read the panel directory, then ask before running the partner network. Only the fictional brief is used. No email is sent.</p>
+      <p>Use a keyless local server that streams tool calls and accepts requests from <span id="caller-origin"></span>. Your browser may ask for local network access. Only allow it if you trust the server. No local setup? Use the saved reactions above.</p>
+      <p>The editor asks before reading the panel directory and again before running its network. It uses the fictional brief and sends no email. Run twice in this tab to compare the interviews.</p>
       <form id="live"><label>Local model ID <input required maxlength="120" id="model" autocomplete="off"></label>
         <label>Local server port (127.0.0.1) <input type="number" min="1024" max="65535" value="11434" id="port" required></label>
         <button>Ask the editor</button></form>
