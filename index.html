@@ -1,71 +1,77 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Saturday Cycles · Subject line desk</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="desk.css">
-  <script type="module" src="desk.mjs"></script>
-</head>
-<body>
-  <header><strong>Saturday Cycles</strong> / Newsletter desk</header>
-  <main>
-    <p class="issue">Fictional bike shop · Email experiment</p>
-    <h1>Which subject line earns a booking?</h1>
-    <p>Start with an AI rehearsal. Then test both versions with people.</p>
-    <section aria-label="Subject lines">
-      <p><b>01</b> Bike tune-up: Book a Saturday drop-off</p>
-      <p><b>02</b> Bike tune-up: Get your weekend ride ready</p>
-    </section>
-    <button id="replay" type="button">Re-score six saved reactions</button>
-    <p class="note" id="note">No key. Uses saved AI interviews, not a live agent. Your browser will contact the panel site and download its scoring model (45 MB).</p>
-    <p role="status" id="state"></p>
-    <article id="decision" hidden>
-      <h2 id="headline" tabindex="-1"></h2>
-      <p id="comparison"></p>
-      <p id="repeat" hidden></p>
-      <p id="experiment"></p>
-      <p class="note">Three simulated perspectives, not customers. These scores cannot predict bookings or conversion.</p>
-      <section id="follow" aria-labelledby="follow-title">
-        <h3 id="follow-title">What would you check before sending?</h3>
-        <p class="note" id="hint">These answers mention price or timing. Only choose a quote if you think it raises a question. You can skip this step.</p>
-        <div id="objection" role="group" aria-labelledby="follow-title"></div>
-        <div id="plan" hidden>
-          <p class="issue">Fictional shop notes · Separate body test</p>
-          <div id="brief" role="status" aria-atomic="true"></div>
-          <button type="button" id="scenario" hidden></button>
-          <a id="download" download="saturday-cycles-rehearsal.json" hidden>Download this test plan (JSON)</a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Story Desk: pick a headline, then check it with real reader data</title>
+    <meta name="description" content="A drafting page whose AI agent commits to a headline, then asks another website whether readers would agree.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate" href="llms.txt" type="text/plain" title="For AI agents without a browser">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/desk.mjs"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="./">Story Desk</a>
+      <a href="#assistant">Talk to the agent</a>
+    </header>
+
+    <main>
+      <div class="bench">
+        <article class="draft" aria-label="Your draft">
+          <p class="sample" id="sample-note">Sample story, made up. Paste your own over it.</p>
+          <div class="field-head"><label for="headline">Headline</label><button id="undo" class="plain" type="button" hidden>Undo</button></div>
+          <textarea id="headline" class="headline" rows="2" maxlength="200" placeholder="No headline yet">Library adds tools to its lending collection</textarea>
+          <label for="story">Story</label>
+          <textarea id="story" class="story" rows="15">When the hardware store in Alder Creek closed, the nearest drill was 40 minutes away. So the library bought one.
+
+That was two years ago. Today the library lends 214 tools, from tile saws to a cider press, free for a week at a time. Last month, tools went out more often than new novels.
+
+“People come in for a ladder and leave with a ladder and a mystery,” says Dana Ruiz, who runs the desk.
+
+The collection has cost the town $11,400 so far. Residents have borrowed from it 3,900 times. Only six tools never came back.</textarea>
+        </article>
+
+        <section class="choose" aria-labelledby="choose-heading">
+          <h1 id="choose-heading">Which headline would you run?</h1>
+          <form id="ideas-form">
+            <fieldset id="ideas"><legend>Pick one. Edit any of them.</legend><p id="scale" class="scale" hidden>The panel’s score. Its favorite gets 100.</p></fieldset>
+            <ul id="struck" class="struck" aria-label="Headlines your story does not back up"></ul>
+            <button id="add-idea" class="plain" type="button">Add another</button>
+            <button id="own-list" class="plain" type="button" hidden>Bring back my list</button>
+            <div class="buttons">
+              <button id="ask" class="primary" type="submit">Ask the panel</button>
+              <button id="agent-ask" type="button">Let the agent check them</button>
+            </div>
+            <p class="hint">The site below gets these headlines and your pick, never your story.</p>
+          </form>
+
+          <section id="panel" class="panel" aria-labelledby="panel-name" data-state="idle">
+            <header><strong id="panel-name">Synthetic Panel</strong><a id="panel-link" href="https://startupbros-com.github.io/synthetic-panel-agent/">startupbros-com.github.io</a></header>
+            <div id="panel-body" aria-live="polite" tabindex="-1">
+              <p>Another website. It learned what readers click from 4,993 real headline tests. It hasn’t seen yours yet.</p>
+            </div>
+          </section>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Talk to the agent</h2>
+        <p>It checks each headline against your story, commits to one, and only then asks the panel. It can write new ones, too.</p>
+        <p class="assistant-note">Uses your own AI provider. Your draft and messages go there. The panel gets the headlines, never the story.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The rest of the page still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
         </div>
       </section>
-      <details id="responses"><summary>Read all six synthetic reactions</summary><div id="quotes"></div></details>
-      <section id="sensitivity" hidden aria-label="Interview sensitivity">
-        <h3>Same subjects, different interviews</h3>
-        <p class="note">An earlier version asked for longer answers. Two included interviewer text. Re-score those six original responses on the same panel site to see whether the order holds.</p>
-        <button id="compare" type="button">Score the earlier interviews</button>
-        <p id="contrast" role="status"></p>
-        <a href="./earlier.json" target="_blank" rel="noreferrer">Inspect the earlier input (JSON)</a>
-        <h3>Does one reader change the result?</h3>
-        <p class="note">Leave out one reader from the shorter interviews. The panel will score the same four remaining answers, two per subject. No new interviews.</p>
-        <div id="omit" role="group" aria-label="Re-score without one simulated reader">
-          <button type="button" data-reader="alex">Leave out Alex</button>
-          <button type="button" data-reader="priya">Leave out Priya</button>
-          <button type="button" data-reader="jordan">Leave out Jordan</button>
-        </div>
-        <p id="subset" role="status"></p>
-      </section>
-    </article>
-    <details>
-      <summary>Run the editor agent with a local model</summary>
-      <p>Use a keyless local server that streams tool calls and accepts requests from <span id="caller-origin"></span>. Your browser may ask for local network access. Only allow it if you trust the server. No local setup? Use the saved reactions above.</p>
-      <p>The editor asks before reading the panel directory and again before running its network. It uses the fictional brief and sends no email. Run twice in this tab to compare the interviews.</p>
-      <form id="live"><label>Local model ID <input required maxlength="120" id="model" autocomplete="off"></label>
-        <label>Local server port (127.0.0.1) <input type="number" min="1024" max="65535" value="11434" id="port" required></label>
-        <button>Ask the editor</button></form>
-    </details>
-    <p class="note">Panel site: <a id="panel" rel="noreferrer"></a></p>
-    <p class="note">Scoring follows <a href="https://arxiv.org/abs/2510.08338v3" rel="noreferrer">Maier et al.’s research on Semantic Similarity Rating</a>. <a href="./NOTICE.txt">Credits and licenses</a></p>
-  </main>
-  <dialog aria-labelledby="purpose"><form method="dialog"><h2 id="purpose"></h2><p id="request"></p><button value="decline" autofocus>Cancel</button> <button value="allow">Allow once</button></form></dialog>
-</body>
+    </main>
+    <footer><p>Nothing here is published or saved. <a href="NOTICE.txt">Credits and licenses</a></p></footer>
+  </body>
 </html>

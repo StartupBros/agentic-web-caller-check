@@ -1,0 +1,11 @@
+# Story Desk
+
+> A draft editor whose agent checks your headlines against your story, commits to one, then asks another website whether readers would agree. Nothing here is published or saved.
+
+The page needs a browser. Paste a story, mark the headline you would run and press "Ask the panel". That needs no key. "Let the agent check them" needs an AI provider key.
+
+Without a browser, ask the other website yourself. It runs from a terminal, with no key: https://startupbros-com.github.io/synthetic-panel-agent/llms.txt
+
+- [README](https://startupbros.github.io/agentic-web-caller-check/README.md): how the two sites work together
+- [Agent manifest](https://startupbros.github.io/agentic-web-caller-check/agent-manifest.json)
+- [The agent's instructions](https://startupbros.github.io/agentic-web-caller-check/story_desk.hocon)

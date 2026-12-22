@@ -1,0 +1,79 @@
+{
+  "brand": "Story Desk",
+  "networks": [
+    {
+      "name": "story_desk",
+      "front_man": "desk_editor",
+      "hocon": "./story_desk.network.json",
+      "description": "Checks the headlines on this page against the story, commits to one, then asks the Synthetic Panel whether readers would agree. Writes new ones when asked.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Check the headlines on the page.",
+        "Find a headline for my draft.",
+        "Use the panel's pick as my headline.",
+        "Too close to call. Find a really different angle and check it."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://startupbros-com.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "One partner: Synthetic Panel, asked for a second opinion after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "story_desk",
+    "front_man": "desk_editor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fd8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "story_desk",
+        "front_man": "desk_editor",
+        "aliases": [
+          "story_desk",
+          "desk_editor"
+        ],
+        "url": "story_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_draft",
+      "commit_pick",
+      "use_headline"
+    ]
+  }
+}
