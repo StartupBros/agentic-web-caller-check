@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "story_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

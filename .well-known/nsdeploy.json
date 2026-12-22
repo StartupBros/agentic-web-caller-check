@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "story_desk",
+      "front_man": "desk_editor",
+      "aliases": [
+        "story_desk",
+        "desk_editor"
+      ],
+      "url": "story_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
